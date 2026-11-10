@@ -868,3 +868,60 @@ p {
 .nav-dropdown:hover .dropdown-menu {
     display: block;
 }
+
+/* Fix mobile dropdown behaviour so links are clickable */
+@media(max-width: 650px) {
+    .nav {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: #fff;
+        padding: 14px 20px 20px;
+        border-bottom: 1px solid var(--line);
+        flex-direction: column;
+        gap: 0;
+        box-shadow: 0 10px 20px rgba(16, 46, 43, 0.1);
+        max-height: 80vh;
+        overflow-y: auto;
+    }
+
+    .nav.mobile-open {
+        display: flex !important;
+    }
+
+    /* Make dropdown visible and stacked nicely inside mobile nav */
+    .nav-dropdown {
+        display: block;
+        width: 100%;
+        position: static;
+    }
+
+    .nav-dropdown .dropbtn {
+        display: block;
+        padding: 11px 0;
+        border-bottom: 1px solid #edf0ed;
+        font-size: 13px;
+        font-weight: 700;
+        color: #394748;
+    }
+
+    .dropdown-menu {
+        position: static;
+        display: block;
+        box-shadow: none;
+        border: none;
+        background: #f9faf9;
+        padding-left: 15px;
+        border-radius: 0;
+        margin-bottom: 5px;
+    }
+
+    .dropdown-menu a {
+        padding: 8px 0;
+        border-bottom: none;
+        font-size: 12px;
+        color: var(--muted) !important;
+    }
+}
